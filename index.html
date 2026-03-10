@@ -63,6 +63,12 @@
 
     .card input::placeholder { color: rgba(189, 232, 245, 0.35); }
 
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .card button {
       padding: 9px 22px;
       background: linear-gradient(135deg, #1C4D8D, #4988C4);
@@ -76,6 +82,17 @@
     }
 
     .card button:hover { opacity: 0.85; }
+
+    .card button.reset-btn {
+      background: transparent;
+      border: 1px solid rgba(73, 136, 196, 0.4);
+      color: #BDE8F5;
+    }
+
+    .card button.reset-btn:hover {
+      background: rgba(73, 136, 196, 0.12);
+      opacity: 1;
+    }
 
     .result {
       margin-top: 14px;
@@ -124,8 +141,10 @@
     <div class="card">
       <h2>Machine Problem 1: Replace All Spaces</h2>
       <input type="text" id="input1" placeholder="Enter text with spaces">
-      <br>
-      <button onclick="replaceAll()">Replace All</button>
+      <div class="btn-row">
+        <button onclick="replaceAll()">Replace All</button>
+        <button class="reset-btn" onclick="reset('input1', 'result1')">Reset</button>
+      </div>
       <div class="result" id="result1">No result yet!</div>
     </div>
 
@@ -133,8 +152,10 @@
     <div class="card">
       <h2>Machine Problem 4: Count Characters</h2>
       <input type="text" id="input4" placeholder="Enter text">
-      <br>
-      <button onclick="countCharacters()">Count</button>
+      <div class="btn-row">
+        <button onclick="countCharacters()">Count</button>
+        <button class="reset-btn" onclick="reset('input4', 'result4')">Reset</button>
+      </div>
       <div class="result" id="result4">No result yet!</div>
     </div>
 
@@ -142,8 +163,10 @@
     <div class="card">
       <h2>Machine Problem 5: Email Check</h2>
       <input type="text" id="input5" placeholder="Enter email">
-      <br>
-      <button onclick="emailCheck()">Check</button>
+      <div class="btn-row">
+        <button onclick="emailCheck()">Check</button>
+        <button class="reset-btn" onclick="reset('input5', 'result5')">Reset</button>
+      </div>
       <div class="result" id="result5">No result yet!</div>
     </div>
 
@@ -151,7 +174,7 @@
 
   <!-- BACK BUTTON -->
   <div class="back-wrap">
-    <a href="index.html" class="back-btn">← Back to Portfolio</a>
+    <a href="https://jmichael-mcm.github.io/portfolio/" class="back-btn">← Back to Portfolio</a>
   </div>
 
   <footer>
@@ -190,6 +213,12 @@
       }
       const isValid = input.includes('@');
       document.getElementById('result5').textContent = isValid ? 'Valid' : 'Invalid';
+    }
+
+    // Reset — shared function for all problems
+    function reset(inputId, resultId) {
+      document.getElementById(inputId).value = '';
+      document.getElementById(resultId).textContent = 'No result yet!';
     }
   </script>
 
