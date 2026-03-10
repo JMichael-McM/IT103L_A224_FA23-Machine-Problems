@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FA3 Machine Problems</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1C4D8D 0%, #0F2854 60%, #0a1a3a 100%);
+      min-height: 100vh;
+      padding: 40px 20px 60px;
+      color: #BDE8F5;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 36px;
+      letter-spacing: 0.02em;
+    }
+
+    .problems-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: #0f1e35;
+      border: 1px solid rgba(73, 136, 196, 0.25);
+      border-radius: 12px;
+      padding: 28px 28px 24px;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #4988C4;
+      margin-bottom: 16px;
+    }
+
+    .card input {
+      width: 100%;
+      padding: 10px 14px;
+      background: #1a2a40;
+      border: 1px solid rgba(73, 136, 196, 0.2);
+      border-radius: 8px;
+      color: #BDE8F5;
+      font-size: 0.95rem;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .card input:focus { border-color: #4988C4; }
+
+    .card input::placeholder { color: rgba(189, 232, 245, 0.35); }
+
+    .card button {
+      padding: 9px 22px;
+      background: linear-gradient(135deg, #1C4D8D, #4988C4);
+      color: #ffffff;
+      border: none;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .card button:hover { opacity: 0.85; }
+
+    .result {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #BDE8F5;
+    }
+
+    .back-wrap {
+      text-align: center;
+      margin-top: 36px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #0f1e35;
+      color: #BDE8F5;
+      border: 1px solid rgba(73, 136, 196, 0.3);
+      border-radius: 24px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover { background: #142840; }
+
+    footer {
+      background: #070f1c;
+      margin-top: 48px;
+      padding: 18px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(73, 136, 196, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Machine Problems</h1>
+
+  <div class="problems-wrapper">
+
+    <!-- PROBLEM 1: ReplaceAll -->
+    <div class="card">
+      <h2>Machine Problem 1: Replace All Spaces</h2>
+      <input type="text" id="input1" placeholder="Enter text with spaces">
+      <br>
+      <button onclick="replaceAll()">Replace All</button>
+      <div class="result" id="result1">No result yet!</div>
+    </div>
+
+    <!-- PROBLEM 4: CountCharacters -->
+    <div class="card">
+      <h2>Machine Problem 4: Count Characters</h2>
+      <input type="text" id="input4" placeholder="Enter text">
+      <br>
+      <button onclick="countCharacters()">Count</button>
+      <div class="result" id="result4">No result yet!</div>
+    </div>
+
+    <!-- PROBLEM 5: EmailCheck -->
+    <div class="card">
+      <h2>Machine Problem 5: Email Check</h2>
+      <input type="text" id="input5" placeholder="Enter email">
+      <br>
+      <button onclick="emailCheck()">Check</button>
+      <div class="result" id="result5">No result yet!</div>
+    </div>
+
+  </div>
+
+  <!-- BACK BUTTON -->
+  <div class="back-wrap">
+    <a href="index.html" class="back-btn">← Back to Portfolio</a>
+  </div>
+
+  <footer>
+    © 2025 John Michael E. Tabacon · IT103L FA3 Machine Problems
+  </footer>
+
+  <script>
+    // Problem 1 — ReplaceAll
+    function replaceAll() {
+      const input = document.getElementById('input1').value;
+      if (input.trim() === '') {
+        document.getElementById('result1').textContent = 'Please enter some text.';
+        return;
+      }
+      const output = input.trim().replace(/ /g, '');
+      document.getElementById('result1').textContent = output;
+    }
+
+    // Problem 4 — CountCharacters
+    function countCharacters() {
+      const input = document.getElementById('input4').value;
+      if (input.trim() === '') {
+        document.getElementById('result4').textContent = 'Please enter some text.';
+        return;
+      }
+      const count = input.trim().length;
+      document.getElementById('result4').textContent = count;
+    }
+
+    // Problem 5 — EmailCheck
+    function emailCheck() {
+      const input = document.getElementById('input5').value.trim();
+      if (input === '') {
+        document.getElementById('result5').textContent = 'Please enter an email.';
+        return;
+      }
+      const isValid = input.includes('@');
+      document.getElementById('result5').textContent = isValid ? 'Valid' : 'Invalid';
+    }
+  </script>
+
+</body>
+</html>
